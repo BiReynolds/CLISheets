@@ -20,13 +20,14 @@ namespace CLISheets.Core
             BufferContent = [];
         }
 
-        public SheetBuffer(T[][] bufferContent, int maxBufferRows, int maxBufferColumns, int maxCellCharLength)
+        public SheetBuffer(T[][] bufferContent, int maxBufferRows, int maxBufferColumns)
         {
             MaxBufferRows = maxBufferRows;
             MaxBufferColumns = maxBufferColumns;
 
-            CurrentBufferRows = 0;
-            CurrentBufferColumns = 0;
+            (int Rows, int Columns) currentBufferSize = BufferContentHelper<T>.CalculateMinimumBufferSize(bufferContent);
+            CurrentBufferRows = currentBufferSize.Rows;
+            CurrentBufferColumns = currentBufferSize.Columns;
             BufferContent = bufferContent;
         }
 
@@ -96,18 +97,28 @@ namespace CLISheets.Core
                 return BufferContent[row][col];
             }
         }
-        public string AsCSVString()
+        public string AsTSVString(string formatString = "")
         {
             string result = "";
             for (int row = 0; row < CurrentBufferRows; row++)
             {
                 for (int col = 0; col < CurrentBufferColumns; col++)
                 {
-                    result += BufferContent[row][col];
+                    if (BufferContent[row][col] != null)
+                    {
+                        try
+                        {
+                            result += string.Format("{0:" + formatString + "}", BufferContent[row][col]);
+                        }
+                        catch (FormatException ex)
+                        {
+                            throw new Exception($"Received below exception while trying to format {BufferContent[row][col]} with formatString {formatString}\n{ex}");
+                        }
+                    }
 
                     if (col < CurrentBufferColumns - 1)
                     {
-                        result += ',';
+                        result += '\t';
                     }
                 }
 

@@ -2,12 +2,12 @@ namespace CLISheets.Core.Helpers
 {
     public static class BufferContentHelper<T>
     {
-        public static string GetBufferContentSizeString(T[][] bufferContent)
+        public static string GetBufferContentSizeString(T?[][] bufferContent)
         {
             (int Rows, int Columns) sizeTuple = CalculateMinimumBufferSize(bufferContent);
             return $"(rows: {sizeTuple.Rows}, cols: {sizeTuple.Columns})";
         }
-        public static (int Rows, int Columns) CalculateMinimumBufferSize(T[][] bufferContent)
+        public static (int Rows, int Columns) CalculateMinimumBufferSize(T?[][] bufferContent)
         {
             if (IsDegenerate(bufferContent))
             {
@@ -27,7 +27,7 @@ namespace CLISheets.Core.Helpers
             }
         }
 
-        public static bool IsDegenerate(T[][] bufferContent)
+        public static bool IsDegenerate(T?[][] bufferContent)
         {
             if (bufferContent.Length == 0 || bufferContent[0].Length == 0)
             {
@@ -38,6 +38,5 @@ namespace CLISheets.Core.Helpers
                 return false;
             }
         }
-
     }
 }
