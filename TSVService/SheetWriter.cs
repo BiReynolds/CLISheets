@@ -1,6 +1,6 @@
-using CLISheets.Core.SheetBufferTypes;
+using CLISheets.Core;
 
-namespace CLISheets.Core
+namespace CLISheets.TSVService
 {
     public static class SheetWriter
     {
@@ -10,7 +10,7 @@ namespace CLISheets.Core
             MaxWriteBufferSize = newbufferSize;
         }
 
-        public static void WriteBufferToNewFile<T>(string filePath, SheetBuffer<T> buffer, string formatString = "")
+        public static void WriteBufferToNewFile(string filePath, ISheetBuffer buffer, string formatString = "")
         {
             string rawContent = buffer.AsTSVString(formatString);
             if (rawContent.Length > MaxWriteBufferSize)
