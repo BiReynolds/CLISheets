@@ -1,6 +1,6 @@
 namespace CLISheets.Enums
 {
-    public enum ByteUnitEnum
+    public enum ByteUnit
     {
         Byte,
         Kilobyte,

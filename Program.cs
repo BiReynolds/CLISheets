@@ -1,6 +1,9 @@
-﻿using CLISheets.Core;
+﻿using CLISheets.ControlLayer;
+using CLISheets.Core;
 using CLISheets.Core.SheetBufferTypes;
+using CLISheets.ModelLayer;
 using CLISheets.TSVService;
+using CLISheets.ViewLayer;
 
 namespace CLISheets
 {
@@ -9,15 +12,19 @@ namespace CLISheets
         static string TestFilePath = "./output/test.tsv";
         public static void Main()
         {
-            IntSheetBuffer bufferToWrite = IntSheetBuffer.GetMinimalFilledBufferBySize(2, 10, 10);
-            SheetWriter.WriteBufferToNewFile(TestFilePath, bufferToWrite, "D2");
-            Console.WriteLine($"test buffer written successfully");
-            string[][] readBufferContent = SheetReader.ReadBufferContentFromEntireFile(TestFilePath);
-            IntSheetBuffer readResult = new IntSheetBuffer(10, 10);
-            readResult.SetBufferContent(readBufferContent);
-            Console.WriteLine($"test buffer read successfully: contents printed below");
-            Console.WriteLine(readResult.AsTSVString());
-            Console.WriteLine(readResult.GetCurrentBufferSize().ToString());
+            Run();
+        }
+
+        public static void Run()
+        {
+            CLISheetsController controller = new();
+            ModelManager modelManager = new();
+            ViewManager viewManager = new();
+            viewManager.Render();
+            while (controller.IsRunning)
+            {
+                controller.ReadNextCommand();
+            }
         }
     }
 }

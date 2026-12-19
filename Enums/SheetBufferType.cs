@@ -1,6 +1,6 @@
 namespace CLISheets.Enums
 {
-    public enum SheetBufferTypeEnum
+    public enum SheetBufferType
     {
         IntSheetBuffer,
         StringSheetBuffer,
