@@ -1,4 +1,5 @@
 using CLISheets.ControlLayer.Enums;
+using CLISheets.ModelCommands;
 
 namespace CLISheets.ControlLayer
 {
@@ -44,14 +45,27 @@ namespace CLISheets.ControlLayer
 
         ModelCommandBase? GetMenuModeCommand(ConsoleKeyInfo lastKey)
         {
-            switch (lastKey.KeyChar)
+            if (lastKey.Key == ConsoleKey.Enter)
             {
-                case ':':
-                    UpdateCurrentInputBuffer(lastKey);
-                    CurrentControlMode = ControlMode.COMMAND;
-                    return null;
-                default:
-                    return null;
+                ModelCommandBase command = new MenuSelectionCommand(int.Parse(CurrentInputBuffer));
+                ClearCurrentInputBuffer();
+                return command;
+            }
+            else if (lastKey.KeyChar == ':')
+            {
+                UpdateCurrentInputBuffer(lastKey);
+                CurrentControlMode = ControlMode.COMMAND;
+                return null;
+            }
+            else if (char.IsNumber(lastKey.KeyChar))
+            {
+                UpdateCurrentInputBuffer(lastKey);
+                return null;
+            }
+            else
+            {
+                // TODO: Make user aware that only numeric inputs can be provided, unless they press ':' to enter command mode
+                return null;
             }
         }
 

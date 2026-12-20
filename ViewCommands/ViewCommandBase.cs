@@ -1,7 +1,13 @@
+using CLISheets.Enums;
+
 namespace CLISheets.ViewCommands
 {
-    public class ViewCommandBase
+    public abstract class ViewCommandBase
     {
-
+        public ViewCommandType CommandType;
+        public ViewCommandBase(ViewCommandType commandType)
+        {
+            CommandType = commandType;
+        }
     }
 }

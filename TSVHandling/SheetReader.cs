@@ -1,17 +1,14 @@
-using CLISheets.Core;
-using CLISheets.Core.SheetBufferTypes;
-
-namespace CLISheets.TSVService
+namespace CLISheets.TSVHandling
 {
-    public static class SheetReader
+    public class SheetReader
     {
-        public static int MaxReadBufferSize = 1024;
-        public static void SetMaxBufferSize(int newBufferSize)
+        public int MaxReadBufferSize = 1024;
+        public void SetMaxBufferSize(int newBufferSize)
         {
             MaxReadBufferSize = newBufferSize;
         }
 
-        public static string[][] ReadBufferContentFromEntireFile(string filePath)
+        public string[][] ReadBufferContentFromEntireFile(string filePath)
         {
             List<string[]> resultAsList = new();
             using StreamReader reader = new(filePath);

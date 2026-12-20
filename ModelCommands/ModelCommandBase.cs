@@ -1,9 +1,13 @@
-using System.Data;
+using CLISheets.ControlLayer.Enums;
 
-namespace CLISheets.ControlLayer
+namespace CLISheets.ModelCommands
 {
     public abstract class ModelCommandBase
     {
-        CommandType CommandType;
+        public ModelCommandType CommandType;
+        public ModelCommandBase(ModelCommandType commandType)
+        {
+            CommandType = commandType;
+        }
     }
 }

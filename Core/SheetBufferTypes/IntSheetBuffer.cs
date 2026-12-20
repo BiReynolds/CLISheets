@@ -31,7 +31,7 @@ namespace CLISheets.Core.SheetBufferTypes
             BufferContent = bufferContent;
         }
 
-        public static ISheetBuffer GetMinimalBlankBufferBySize(int numRows, int numCols)
+        public ISheetBuffer GetMinimalBlankBufferBySize(int numRows, int numCols)
         {
             int?[][] bufferContent = new int?[numRows][];
             for (int row = 0; row < numRows; row++)

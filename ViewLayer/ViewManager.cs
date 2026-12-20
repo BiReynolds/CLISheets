@@ -1,4 +1,5 @@
 using CLISheets.ViewCommands;
+using CLISheets.ViewLayer.SheetBufferViews;
 
 namespace CLISheets.ViewLayer
 {
@@ -7,13 +8,22 @@ namespace CLISheets.ViewLayer
         public int TerminalRows = Console.BufferHeight;
         public int TerminalCols = Console.BufferWidth;
         public IView CurrentView;
-        public ViewManager()
+        public ViewManager(IView startupView)
         {
-            CurrentView = new StartupView();
+            CurrentView = startupView;
         }
-        public void HandleCommand(ViewCommandBase command)
+        public void HandleCommand(object? sender, ViewCommandBase command)
         {
-            CurrentView.HandleCommand(command);
+            if (command.CommandType == Enums.ViewCommandType.SHOW_SHEET_BUFFER)
+            {
+                var showSheetBufferCommand = (ShowBufferScreenCommand)command;
+                CurrentView = new SheetBufferScreenView(showSheetBufferCommand.Model);
+                Render();
+            }
+            else
+            {
+                CurrentView.HandleCommand(command);
+            }
         }
 
         public void Render()

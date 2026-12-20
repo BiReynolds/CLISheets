@@ -3,7 +3,7 @@ namespace CLISheets.Core
     public interface ISheetBuffer
     {
         public void EditMaxBufferSize(int maxBufferRows, int maxBufferColumns);
-        public abstract static ISheetBuffer GetMinimalBlankBufferBySize(int numRows, int numCols);
+        public ISheetBuffer GetMinimalBlankBufferBySize(int numRows, int numCols);
         public void SetBufferContent(string[][] bufferContent);
         public void InsertBufferAt(ISheetBuffer buffer, int rowStart, int columnStart);
         public string GetValueAt(int row, int col, string formatString = "");

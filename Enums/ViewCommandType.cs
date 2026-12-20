@@ -2,6 +2,6 @@ namespace CLISheets.Enums
 {
     public enum ViewCommandType
     {
-        NONE
+        SHOW_SHEET_BUFFER
     }
 }

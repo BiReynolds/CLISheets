@@ -1,8 +1,6 @@
 ﻿using CLISheets.ControlLayer;
-using CLISheets.Core;
-using CLISheets.Core.SheetBufferTypes;
 using CLISheets.ModelLayer;
-using CLISheets.TSVService;
+using CLISheets.ModelLayer.ScreenModels;
 using CLISheets.ViewLayer;
 
 namespace CLISheets
@@ -18,8 +16,12 @@ namespace CLISheets
         public static void Run()
         {
             CLISheetsController controller = new();
+
             ModelManager modelManager = new();
-            ViewManager viewManager = new();
+            controller.UpdateModelEvent += modelManager.HandleCommand;
+
+            ViewManager viewManager = new(new StartupMenuView((StartupMenuModel)modelManager.CurrentScreen));
+            modelManager.UpdateViewEvent += viewManager.HandleCommand;
             viewManager.Render();
             while (controller.IsRunning)
             {
